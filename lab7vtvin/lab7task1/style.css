@@ -1,0 +1,416 @@
+/* Локальный иконочный шрифт Font Awesome Free 6.7.2 */
+@font-face {
+  font-family: "Font Awesome 6 Free";
+  src: url("assets/fa-solid-900.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: block;
+}
+.fa-solid {
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  font-style: normal;
+  display: inline-block;
+}
+.fa-book-open::before {
+  content: "\f518";
+}
+.fa-magnifying-glass::before {
+  content: "\f002";
+}
+.fa-phone::before {
+  content: "\f095";
+}
+.fa-leaf::before {
+  content: "\f06c";
+}
+.fa-arrow-right::before {
+  content: "\f061";
+}
+.fa-envelope::before {
+  content: "\f0e0";
+}
+
+/* Цветовая палитра прототипа:
+   #ffffff - белый фон, #bda1d5 - сиреневый логотип,
+   #f4e9ea - меню, #fae9eb - подвал, #bce1f7 - нижняя полоса,
+   #634979 - акцент, #29262d - основной текст. */
+
+/* Общие стили страницы. */
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #29262d;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+}
+h1, h2, p, figure {
+  margin: 0;
+}
+a {
+  color: inherit;
+}
+button, input {
+  font: inherit;
+}
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid #634979;
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+.container {
+  width: 100%;
+  margin: 0 auto;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Flexbox (ЛР № 4, с. 20-31): логотип, поиск и контакты в строке. */
+.site-header {
+  background: #ffffff;
+}
+.header-inner {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+  padding: 25px 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  font: bold 34px/1 Georgia, serif;
+  color: #634979;
+}
+.brand-mark {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  background: #bda1d5;
+  color: #29262d;
+  font-size: 23px;
+}
+.brand-small {
+  display: block;
+  font: 10px/1.6 Arial, sans-serif;
+  letter-spacing: 2px;
+  margin-top: 4px;
+}
+.search {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  max-width: 380px;
+  border: 1px solid #dcd5df;
+  border-radius: 8px;
+  background: #ffffff;
+}
+.search input {
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+  border: 0;
+  padding: 11px 14px;
+  color: #29262d;
+  caret-color: #634979;
+  border-radius: 8px;
+}
+.search button {
+  background: transparent;
+  border: 0;
+  padding: 10px 15px;
+  color: #634979;
+  cursor: pointer;
+}
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  border: 1px solid #dcd5df;
+  background: #fae9eb;
+  border-radius: 8px;
+  padding: 10px 18px;
+  white-space: nowrap;
+  font-weight: bold;
+  transition: background-color 0.2s ease;
+}
+.contact-link:hover {
+  background: #bda1d5;
+}
+.navigation {
+  background: #f4e9ea;
+  border-top: 1px solid #dcd5df;
+  border-bottom: 1px solid #dcd5df;
+}
+.nav-inner {
+  display: flex;
+  justify-content: center;
+  gap: 72px;
+}
+.nav-inner a {
+  padding: 12px 0;
+  font-weight: bold;
+  text-decoration: none;
+}
+.nav-inner a:hover, .footer-inner a:hover {
+  text-decoration: underline;
+}
+
+/* CSS Grid (ЛР № 4, с. 45-56): две гибкие колонки по варианту 17. */
+.main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  grid-template-rows: auto;
+  gap: 58px;
+  padding-top: 48px;
+  padding-bottom: 48px;
+  align-items: start;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  row-gap: 25px;
+}
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+}
+figcaption {
+  margin-top: 7px;
+  color: #634979;
+  font-size: 13px;
+}
+.story {
+  padding: 0 0 25px;
+  scroll-margin-top: 20px;
+}
+.story + .story {
+  padding-top: 23px;
+  border-top: 1px solid #dcd5df;
+}
+.story:last-child {
+  padding-bottom: 0;
+}
+.eyebrow {
+  color: #634979;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.6px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+.eyebrow i {
+  margin-right: 5px;
+}
+h1, h2 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  line-height: 1.15;
+}
+h1 {
+  font-size: 4vw;
+  margin-bottom: 17px;
+}
+h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+.text-link {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  margin-top: 12px;
+  font-weight: bold;
+  color: #634979;
+  text-decoration: none;
+}
+.text-link:hover {
+  text-decoration: underline;
+}
+.search-status {
+  margin-bottom: 16px;
+  padding: 12px;
+  background: #f4e9ea;
+  border-radius: 8px;
+}
+
+/* Нижняя горизонтальная полоса и подвал */
+.invitation {
+  background: #bce1f7;
+  color: #29262d;
+}
+.invitation-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+.invitation h2 {
+  font-size: 30px;
+  margin-bottom: 5px;
+}
+.invitation p {
+  color: #29262d;
+}
+.button {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #634979;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.2s ease;
+}
+.button:hover {
+  background: #f4e9ea;
+}
+footer {
+  background: #fae9eb;
+}
+.footer-inner {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  font-size: 13px;
+}
+.demo {
+  color: #605565;
+}
+
+/* Медиавыражения (ЛР № 4, с. 42-43; ЛР № 7, с. 39-48).
+   Размер заголовка ограничен обычными медиавыражениями вместо clamp(). */
+@media screen and (min-width: 1200px) {
+  h1 {
+    font-size: 48px;
+  }
+}
+@media screen and (max-width: 800px) {
+  h1 {
+    font-size: 32px;
+  }
+}
+
+/* ПК: контейнер занимает всю ширину, без внешних боковых полей.
+   Оставляем лишь небольшой внутренний отступ для читабельности. */
+@media screen and (min-width: 901px) {
+  .container {
+    width: 100%;
+    margin: 0;
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}
+
+/* Планшеты: уменьшаем отступы */
+@media screen and (max-width: 900px) {
+  .container {
+    width: calc(100% - 40px);
+  }
+  .header-inner {
+    gap: 18px;
+  }
+  .main-grid {
+    gap: 28px;
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+}
+/* Телефоны: одна колонка, поиск переносится на новую строку */
+@media screen and (max-width: 640px) {
+  .container {
+    width: calc(100% - 32px);
+  }
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 18px 0;
+  }
+  .brand {
+    font-size: 28px;
+  }
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+  }
+  .contact-link {
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+  .search {
+    order: 3;
+    max-width: none;
+  }
+  .nav-inner {
+    gap: 30px;
+  }
+  .main-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .content {
+    order: -1;
+  }
+  .invitation-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+@media screen and (max-width: 360px) {
+  .contact-link {
+    font-size: 12px;
+    gap: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .contact-link, .button {
+    transition: none;
+  }
+}

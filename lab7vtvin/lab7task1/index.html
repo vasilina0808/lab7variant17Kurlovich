@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Листок — уютный книжный клуб: рекомендации книг, тематические подборки и встречи любителей чтения. Найдите свою следующую книгу.">
+  <meta name="keywords" content="книжный клуб, что почитать, подборки книг, рекомендации книг, книги для чтения, клуб любителей книг">
+  <meta name="theme-color" content="#f4e9ea">
+  <title>Листок — книжный клуб</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="Листок — главная">
+        <span class="brand-mark"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
+        <span>листок<span class="brand-small">КНИЖНЫЙ КЛУБ</span></span>
+      </a>
+      <form class="search" role="search" id="search-form">
+        <label class="sr-only" for="search-input">Поиск по сайту</label>
+        <input id="search-input" type="search" placeholder="Что вы ищете?">
+        <button type="submit" aria-label="Найти"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+      </form>
+      <a class="contact-link" href="#contacts"><i class="fa-solid fa-phone" aria-hidden="true"></i> Связаться</a>
+    </div>
+    <nav class="navigation" aria-label="Основное меню">
+      <div class="container nav-inner">
+        <a href="#about">О клубе</a>
+        <a href="#reading">Что почитать</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container main-grid">
+      <div class="gallery" role="group" aria-label="Атмосфера книжного клуба">
+        <figure>
+          <img src="assets/bookshelf.jpg" alt="Книжные полки в уютном книжном магазине" width="768" height="1024">
+          <figcaption>Пространство для новых историй</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/reading.jpg" alt="Книги и чашка кофе на столе" width="768" height="1024">
+          <figcaption>Время для любимых книг</figcaption>
+        </figure>
+      </div>
+
+      <div class="content">
+        <p id="search-status" class="search-status" role="status" hidden></p>
+        <section class="story" id="about">
+          <p class="eyebrow"><i class="fa-solid fa-leaf" aria-hidden="true"></i> Читаем вместе</p>
+          <h1>У каждой книги — своя история.</h1>
+          <p>«Листок» — клуб для тех, кто любит шелест страниц, неожиданные сюжеты и разговоры о прочитанном. Здесь можно найти единомышленников и открыть для себя новые миры.</p>
+        </section>
+        <section class="story" id="reading">
+          <h2>Что почитать?</h2>
+          <p>Для спокойного вечера выбираем уютные романы, для вдохновения — биографии, а для любителей загадок — захватывающие детективы. Составьте собственный список книг на месяц.</p>
+          <a class="text-link" href="#meetings">Обсудить прочитанное <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </section>
+        <section class="story" id="meetings">
+          <h2>Книжные встречи</h2>
+          <p>Раз в месяц выбираем произведение, читаем его в своём темпе и собираемся, чтобы обменяться впечатлениями. У нас нет правильных ответов — только любопытство и любовь к чтению.</p>
+        </section>
+      </div>
+    </div>
+
+    <section class="invitation" aria-labelledby="invite-title">
+      <div class="container invitation-inner">
+        <div>
+          <h2 id="invite-title">Начнём новую главу вместе?</h2>
+          <p>Присоединяйтесь к нашему книжному клубу.</p>
+        </div>
+        <a class="button" href="#contacts">Как присоединиться <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacts">
+    <div class="container footer-inner">
+      <p>© 2026 Листок</p>
+      <p><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:listok@example.com">listok@example.com</a> <span class="demo">(учебный адрес)</span></p>
+      <a href="#">Наверх ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

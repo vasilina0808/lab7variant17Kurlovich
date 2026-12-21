@@ -1,0 +1,458 @@
+/* ЛР № 4: подключение шрифтов через @font-face. */
+@font-face {
+  font-family: "Roboto";
+  src: url("assets/roboto-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Roboto";
+  src: url("assets/roboto-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Общие стили. Цвета взяты из файла Superbloom.fig. */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  color: #00402f;
+  background-color: #ffffff;
+  font-family: "Roboto", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1, h2, p, ul, figure, blockquote { margin: 0; }
+h1, h2 { font-weight: 400; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; }
+a:focus-visible, button:focus-visible { outline: 3px solid #00402f; outline-offset: 4px; }
+[hidden] { display: none !important; }
+.container { max-width: 1150px; }
+.section-image { width: 100%; }
+
+/* Общие свойства: одинаковые правила сгруппированы. */
+.container, .quote-container, .closing-container { width: 90%; margin: 0 auto; }
+.section-image, .brand img, .founder figure img, .testimonials-grid img { display: block; height: auto; }
+.hero-grid, .mission-grid, .therapy-grid, .feature, .testimonials-grid { display: grid; }
+.hero-grid, .mission-grid, .therapy-grid { align-items: start; }
+.header, .brand, .navigation, .navigation a,
+.feature-divider, .footer-top, .footer-bottom, .demo-overlay { display: flex; align-items: center; }
+.header, .footer-top, .footer-bottom { justify-content: space-between; }
+.navigation a, .feature-divider, .demo-overlay { justify-content: center; }
+.header, .footer, .demo-dialog, .button-light { background-color: #ffffff; }
+.button-light { color: #00402f; }
+.therapy, .testimonials { background-color: #fff4e3; }
+.navigation .signup, .menu-toggle, .button-green { background-color: #00402f; }
+.hero, .mission, .closing, .navigation .signup,
+.menu-toggle, .button-green, .button-outline { color: #ffffff; }
+
+/* ЛР № 4, с. 20–31: Flexbox — шапка и навигация. */
+.header { height: 85px; }
+.brand { padding-left: 34px; flex-shrink: 0; }
+.brand img { width: 195px; }
+.navigation { height: 100%; }
+
+.navigation a {
+  height: 100%;
+  padding: 0 34px;
+  font-size: 12px;
+  line-height: 15px;
+  text-transform: uppercase;
+}
+
+.navigation a:hover { text-decoration: underline; }
+.navigation .login { border-left: 1px solid #00402f; padding: 0 35px 0 50px; }
+
+.navigation .signup {
+  width: 216px;
+  padding: 0 20px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.menu-toggle {
+  display: none;
+  border: 0;
+  padding: 10px 20px;
+}
+
+/* ЛР № 4, с. 14–16: переход цвета при наведении. */
+.button {
+  display: inline-block;
+  text-align: center;
+  border: 0;
+  padding: 0 24px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 25px;
+  letter-spacing: 2.5px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.button-outline {
+  background-color: transparent;
+  border: 1px solid #ffffff;
+  line-height: 18px;
+}
+
+.button:hover { color: #ffffff; background-color: #522840; }
+.button:focus-visible { outline-color: currentColor; }
+
+/* ЛР № 4, с. 45–56: Grid, столбцы, minmax() и промежутки. */
+.hero {
+  background-color: #668c82;
+  min-height: 697px;
+  padding: 80px 0 70px;
+}
+
+.hero-grid { grid-template-columns: minmax(0, 546fr) minmax(0, 524fr); column-gap: 80px; }
+.hero-copy { padding-top: 50px; }
+
+.hero h1 {
+  font-size: 61px;
+  line-height: 53px;
+  max-width: 344px;
+  margin-bottom: 31px;
+}
+
+.hero-copy > p {
+  font-size: 14px;
+  line-height: 20px;
+  max-width: 516px;
+  min-height: 40px;
+  margin-bottom: 18px;
+}
+
+.hero-list {
+  list-style: none;
+  padding: 0 0 0 25px;
+  max-width: 440px;
+  margin-bottom: 32px;
+}
+
+.hero-list li {
+  font-size: 14px;
+  line-height: 33px;
+  margin-bottom: 15px;
+}
+
+.hero-list li:last-child { margin-bottom: 0; }
+
+.hero .button {
+  min-width: 154px;
+  font-size: 12px;
+  line-height: 21px;
+}
+
+.mission {
+  position: relative;
+  min-height: 662px;
+  padding: 70px 0 75px;
+  background-color: #849acb;
+}
+
+.mission-grid { grid-template-columns: minmax(0, 549fr) minmax(0, 517fr); column-gap: 84px; }
+.mission-copy { padding-top: 71px; }
+
+.eyebrow {
+  font-size: 11px;
+  line-height: 13px;
+  letter-spacing: 4.3px;
+  margin-bottom: 33px;
+}
+
+.mission h2 {
+  font-size: 34px;
+  line-height: 51px;
+  letter-spacing: 0.3px;
+  margin-bottom: 41px;
+}
+
+.mission .button { min-width: 165px; font-size: 12px; }
+
+.mission-mark {
+  position: absolute;
+  right: 3%;
+  top: 50%;
+}
+
+.therapy { min-height: 628px; padding: 70px 0; }
+.therapy-grid { grid-template-columns: minmax(0, 460fr) minmax(0, 632fr); column-gap: 58px; }
+.therapy-image { width: 95.65%; margin: 10px auto 0; }
+.therapy-copy { padding: 41px 0 0 10px; }
+
+.therapy h2 {
+  font-size: 50px;
+  line-height: 55px;
+  max-width: 605px;
+  margin-bottom: 29px;
+}
+
+.therapy p {
+  line-height: 22.4px;
+  max-width: 615px;
+  margin-bottom: 38px;
+}
+
+.therapy .button { min-width: 286px; }
+
+.founder {
+  min-height: 627px;
+  padding: 82px 0 50px;
+  text-align: center;
+}
+
+.quote-container { max-width: 940px; }
+
+.founder blockquote {
+  max-width: 901px;
+  margin: 0 auto 83px;
+  font-size: 50px;
+  line-height: 65px;
+}
+
+.founder figure img { width: 120px; margin: 0 auto 20px; }
+.founder figcaption span, .founder figcaption small { display: block; }
+
+.founder figcaption span {
+  font-size: 13px;
+  line-height: 18px;
+  margin-bottom: 5px;
+}
+
+.founder figcaption small { font-size: 12px; line-height: 15px; }
+
+/* Три чередующихся блока: Grid и выравнивание по вертикали. */
+.resources { min-height: 2146px; padding: 20px 0 0; }
+.resources-container { padding: 0 10px; }
+.feature { align-items: center; }
+.feature-community { grid-template-columns: minmax(0, 566fr) minmax(0, 502fr); column-gap: 50px; }
+.feature-events { grid-template-columns: minmax(0, 494fr) minmax(0, 595fr); column-gap: 81px; }
+
+.feature-journal {
+  grid-template-columns: minmax(0, 541fr) minmax(0, 487fr);
+  column-gap: 83px;
+  padding-left: 7px;
+}
+
+.feature h2 {
+  font-size: 36px;
+  line-height: 39px;
+  margin-bottom: 24px;
+}
+
+.feature-community h2 { max-width: 368px; }
+.feature-journal h2 { max-width: 439px; }
+.divider-first { min-height: 149px; }
+.divider-second { min-height: 124px; }
+.divider-last { min-height: 210px; }
+
+.testimonials {
+  min-height: 666px;
+  padding: 82px 0 90px;
+  text-align: center;
+}
+
+.testimonials h2 {
+  font-size: 50px;
+  line-height: 45px;
+  margin-bottom: 78px;
+}
+
+.testimonials-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+  justify-items: center;
+}
+
+.testimonials-grid img { max-width: 100%; width: 321px; }
+
+.closing {
+  min-height: 647px;
+  background-color: #522840;
+  padding: 110px 0 100px;
+  text-align: center;
+}
+
+.closing-container { max-width: 850px; }
+.closing-mark { display: block; margin: 0 auto 30px; }
+
+.closing p {
+  max-width: 818px;
+  margin: 0 auto 56px;
+  font-size: 34px;
+  line-height: 44px;
+  letter-spacing: 0.5px;
+}
+
+.closing .button { min-width: 245px; letter-spacing: 4.2px; }
+.closing .button:hover { color: #00402f; background-color: #fff4e3; }
+.footer { min-height: 267px; padding: 70px 0 60px; }
+.footer-top, .footer-bottom { gap: 24px; }
+
+.footer-top {
+  min-height: 53px;
+  padding: 0 10px;
+  margin-bottom: 20px;
+}
+
+.footer-top > * { flex: 1; }
+.footer-top > a:nth-child(2) { text-align: center; }
+
+.social {
+  font-size: 19px;
+  line-height: 20px;
+  padding-left: 50px;
+}
+
+.legal, .footer-bottom { font-size: 12px; line-height: 15px; }
+.legal { text-align: right; }
+.footer a:hover { text-decoration: underline; }
+.footer-bottom { padding: 10px; }
+.footer-bottom p { max-width: 360px; }
+.footer-bottom p:last-child { text-align: right; }
+
+/* Учебное окно для ссылок, которым необходим настоящий сервер. */
+.demo-overlay {
+  position: fixed;
+  top: 0; right: 0; bottom: 0; left: 0;
+  background-color: rgba(0, 40, 30, 0.65);
+  padding: 20px;
+  z-index: 20;
+}
+
+.demo-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+  padding: 40px 30px;
+  border-radius: 4px;
+}
+
+.demo-dialog h2 { font-size: 28px; margin-bottom: 12px; }
+.demo-dialog p { margin-bottom: 24px; }
+
+.demo-close {
+  position: absolute;
+  top: 5px;
+  right: 12px;
+  background-color: transparent;
+  border: 0;
+  color: #00402f;
+  font-size: 28px;
+}
+
+/* Широкая версия: интервалы пунктов меню из макета Figma. */
+@media screen and (min-width: 1201px) {
+  .navigation a {
+    flex-shrink: 0;
+    justify-content: flex-start;
+    padding: 0 20px;
+  }
+  .navigation a:nth-child(1) { width: 125px; }
+  .navigation a:nth-child(2) { width: 129px; }
+  .navigation a:nth-child(3), .navigation a:nth-child(4) { width: 139px; }
+  .navigation .login { width: 145px; padding-left: 52px; }
+  .navigation .signup { width: 220px; justify-content: center; }
+}
+
+/* ЛР № 4, с. 42–43; ЛР № 7, с. 39–48: медиавыражения. */
+@media screen and (max-width: 1200px) {
+  .navigation a { padding: 0 20px; }
+  .navigation .login { padding: 0 25px; }
+  .navigation .signup { width: auto; padding: 0 26px; }
+  .hero-grid, .mission-grid, .therapy-grid, .feature { column-gap: 40px; }
+  .hero-copy, .mission-copy, .therapy-copy { padding-top: 15px; }
+  .resources { min-height: 0; }
+}
+
+@media screen and (max-width: 900px) {
+  .header {
+    height: auto;
+    min-height: 76px;
+    flex-wrap: wrap;
+  }
+  .brand { padding-left: 5%; }
+  .menu-toggle { display: block; margin-right: 5%; }
+  .navigation {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    border-top: 1px solid #e3e7e5;
+  }
+  .navigation.open { display: flex; }
+  .navigation a, .navigation .login, .navigation .signup {
+    width: 100%;
+    height: auto;
+    padding: 14px 5%;
+    border-left: none;
+  }
+  .hero, .mission, .therapy, .founder, .testimonials, .closing, .footer { min-height: 0; padding: 55px 0; }
+  .hero h1 { font-size: 48px; line-height: 1.05; }
+  .hero-list li { line-height: 1.6; }
+  .mission h2 {
+    font-size: 27px;
+    line-height: 1.4;
+    margin-bottom: 30px;
+  }
+  .mission-mark { display: none; }
+  .therapy h2, .founder blockquote, .testimonials h2 { font-size: 38px; line-height: 1.18; }
+  .founder blockquote { margin-bottom: 45px; }
+  .feature h2 { font-size: 30px; line-height: 1.2; }
+  .feature-divider { min-height: 75px; }
+  .testimonials h2 { margin-bottom: 40px; }
+  .testimonials-grid { gap: 15px; }
+  .closing p {
+    font-size: 27px;
+    line-height: 1.4;
+    margin-bottom: 35px;
+  }
+  .social { padding-left: 0; }
+}
+
+@media screen and (max-width: 650px) {
+  .brand img { width: 165px; }
+  .hero, .mission, .therapy, .founder, .testimonials, .closing, .footer { padding: 38px 0; }
+  .hero-grid, .mission-grid, .therapy-grid, .feature { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+  .hero-copy, .mission-copy, .therapy-copy { padding: 0; }
+  .hero h1 {
+    font-size: 43px;
+    line-height: 1.08;
+    margin-bottom: 22px;
+  }
+  .hero-list { padding-left: 0; }
+  .mission-image, .feature-events .section-image { order: -1; }
+  .therapy-image { width: 100%; margin: 0; }
+  .therapy h2, .founder blockquote, .testimonials h2 { font-size: 32px; line-height: 1.2; }
+  .therapy p { margin-bottom: 24px; }
+  .resources-container, .feature-journal { padding: 0; }
+  .feature h2 { margin-bottom: 15px; }
+  .testimonials-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .button {
+    padding: 8px 18px;
+    line-height: 25px;
+    max-width: 100%;
+  }
+  .therapy .button, .closing .button { min-width: 0; }
+  .footer-top, .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+  }
+  .legal, .footer-bottom p:last-child { text-align: center; }
+  .footer-bottom { padding: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .button { transition: none; }
+}
